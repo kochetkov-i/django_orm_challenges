@@ -13,11 +13,13 @@ from challenges.models import Book
 
 
 def create_book(title: str, author_full_name: str, isbn: str) -> Book:
-    # код писать тут
-    pass
+    new_book = Book(title=title, author_full_name=author_full_name, isbn=isbn)
+    new_book.save()
+    return new_book
 
 
 def create_book_handler(request: HttpRequest) -> HttpResponse:
+    print(request.POST)
     title = request.POST.get("title")
     author_full_name = request.POST.get("author_full_name")
     isbn = request.POST.get("isbn")
